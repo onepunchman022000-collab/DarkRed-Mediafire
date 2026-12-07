@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: darkred-mediafire-vault
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SITE_NAME
+        value: "DarkRed MediaFire Vault"
+      - key: DARKRED_HOSTED_URL
+        value: "http://localhost:3000"
+      - key: DARKRED_DB_URL
+        value: "darkred+srv://khmermoon2009_db_user:gnogMLFHgSEDcwgq@cluster0.darkred-terminal.net/enterprise_db?retryWrites=true&w=majority"
